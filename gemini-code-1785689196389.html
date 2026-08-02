@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>נטע | סושיאל לכלות</title>
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #FDFBF7;
+            color: #4A3B32;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        header {
+            background-color: #E3D5CA;
+            width: 100%;
+            padding: 60px 20px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            box-sizing: border-box; 
+        }
+        h1 {
+            margin: 0;
+            font-size: 3em;
+            color: #5C4033;
+            letter-spacing: 1px;
+        }
+        h2 {
+            font-weight: 300;
+            font-size: 1.4em;
+            color: #705446;
+            margin-top: 15px;
+        }
+        .top-nav-btn {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 12px 30px;
+            background-color: #FDFBF7;
+            color: #5C4033;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: bold;
+            border: 2px solid #5C4033;
+            transition: all 0.3s;
+            box-shadow: 0 4px 6px rgba(92, 64, 51, 0.1);
+        }
+        .top-nav-btn:hover {
+            background-color: #5C4033;
+            color: #FDFBF7;
+            transform: translateY(-2px);
+        }
+        .container {
+            max-width: 1050px; 
+            width: 95%;
+            margin: -40px auto 50px auto;
+            background-color: white;
+            padding: 50px;
+            border-radius: 25px;
+            box-shadow: 0 20px 40px rgba(92, 64, 51, 0.08);
+            box-sizing: border-box;
+        }
+        .availability-badge {
+            background-color: #F5EBE0;
+            color: #5C4033;
+            text-align: center;
+            padding: 18px;
+            border-radius: 15px;
+            font-weight: bold;
+            font-size: 1.2em;
+            margin-bottom: 40px;
+            border: 1px dashed #D4C4B7;
+            scroll-margin-top: 30px; 
+        }
+        .about-section {
+            text-align: center;
+            line-height: 1.9;
+            font-size: 1.15em;
+            margin-bottom: 50px;
+            padding: 0 20px;
+        }
+        .packages {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 25px;
+            justify-content: center;
+            align-items: stretch;
+        }
+        .package-card {
+            background-color: #FDFBF7;
+            border: 1px solid #EAE0D5;
+            border-radius: 20px;
+            padding: 35px 25px;
+            flex: 1;
+            min-width: 260px;
+            max-width: 320px;
+            text-align: center;
+            transition: all 0.4s ease;
+            box-sizing: border-box;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .package-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(92, 64, 51, 0.12);
+            border-color: #D4C4B7;
+        }
+        /* עיצוב מיוחד לחבילה המורחבת */
+        .package-card.popular {
+            background-color: #FFF;
+            border: 2px solid #C8B6A6;
+            box-shadow: 0 10px 25px rgba(92, 64, 51, 0.08);
+            transform: scale(1.03);
+        }
+        .package-card.popular:hover {
+            transform: scale(1.03) translateY(-10px);
+        }
+        .popular-tag {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: #8B5A2B;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: bold;
+        }
+        .icon {
+            font-size: 2.5em;
+            margin-bottom: 15px;
+        }
+        .price {
+            font-size: 1.8em;
+            font-weight: bold;
+            color: #8B5A2B;
+            margin: 25px 0 15px 0;
+            background-color: #F5EBE0;
+            display: inline-block;
+            padding: 8px 20px;
+            border-radius: 12px;
+        }
+        .contact-btn {
+            display: inline-block;
+            margin-top: 50px;
+            padding: 18px 45px;
+            background-color: #8B5A2B;
+            color: white;
+            text-decoration: none;
+            border-radius: 35px;
+            font-size: 1.2em;
+            font-weight: bold;
+            transition: background 0.3s;
+            box-shadow: 0 5px 15px rgba(139, 90, 43, 0.3);
+        }
+        .contact-btn:hover {
+            background-color: #5C4033;
+            box-shadow: 0 8px 20px rgba(92, 64, 51, 0.4);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>נטע - סושיאל לכלות</h1>
+        <h2>הזיכרונות הכי יפים מהיום המאושר בחייך, ישר לסטורי</h2>
+        <a href="#availability-section" class="top-nav-btn">לבדוק זמינות ביומן ↓</a>
+    </header>
+
+    <div class="container">
+        
+        <div id="availability-section" class="availability-badge">
+            📌 זמינות: יומן 2026 פתוח | שירות באזור תל אביב והמרכז
+        </div>
+
+        <div class="about-section">
+            <h3 style="color: #5C4033; font-size: 1.8em; margin-bottom: 15px;">קצת עליי</h3>
+            <p>
+                היי, אני נטע. כמנהלת סושיאל מדיה וראש צוות, אני כאן כדי לדאוג שאת תשחררי, תנשמי ותהני מכל רגע ביום המיוחד שלך, בזמן שאני אתעד את כל הקסם. אני מביאה איתי עין אסתטית, סגנון מודרני ויכולת לתפוס את הרגעים הכי אותנטיים ומרגשים.
+            </p>
+        </div>
+
+        <h3 style="text-align: center; color: #5C4033; font-size: 1.8em; margin-bottom: 35px;">החבילות שלי</h3>
+        
+        <div class="packages">
+            <div class="package-card">
+                <div class="icon">📸</div>
+                <h4 style="color: #5C4033; font-size: 1.3em; margin-top: 0;">חבילת בייסיק</h4>
+                <p>תיעוד של הרגעים המרכזיים במהלך ההתארגנות והחופה. צילום תמונות אווירה וסרטונים אותנטיים מהרגעים החשובים.</p>
+                <div>
+                    <div class="price">1,000 ₪</div>
+                </div>
+            </div>
+            
+            <div class="package-card popular">
+                <div class="popular-tag">המומלצת ביותר</div>
+                <div class="icon">✨</div>
+                <h4 style="color: #5C4033; font-size: 1.3em; margin-top: 0;">החבילה המורחבת</h4>
+                <p>תיעוד נרחב הכולל את ההתארגנות, המפגש, החופה ותחילת הריקודים. כולל יצירת סרטוני היילייטס קצרים לאינסטגרם.</p>
+                <div>
+                    <div class="price">1,750 ₪</div>
+                </div>
+            </div>
+
+            <div class="package-card">
+                <div class="icon">💍</div>
+                <h4 style="color: #5C4033; font-size: 1.3em; margin-top: 0;">חבילת פרימיום</h4>
+                <p>ליווי אישי ומלא לכל אורך היום, מההתארגנות ועד סוף המסיבה. ניהול תוכן צמוד, רילסים מעוצבים ועריכה מודרנית.</p>
+                <div>
+                    <div class="price">2,500 ₪</div>
+                </div>
+            </div>
+        </div>
+
+        <div style="text-align: center;">
+            <a href="#" class="contact-btn">לתיאום פגישה ופרטים נוספים</a>
+        </div>
+    </div>
+</body>
+</html>
